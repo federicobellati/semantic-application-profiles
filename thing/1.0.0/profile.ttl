@@ -1,1 +1,185 @@
+# CNR ISMAR - Common Physical Sensor Application Profile 1.0.0
+# Physical sensor registry entries are explicitly typed as sosa:Deployment, sosa:System and prov:Entity by local profile choice.
+# Administrative metadata describes the separate entity IRI followed by .ttl, following the organization profile.
+# Validate instance data separately from this shapes graph; additional types and properties are allowed.
+# The serial number and persistent identifier each have a maximum count of one. The UUID and local IRI identifier are independent.
+# Official SOSA draft definitions: https://w3c.github.io/sdw-sosa-ssn/ssn/chapters/Common.html
+# SOSA describes sosa:isHostedBy as physical hosting of an Asset by a Platform.
 
+@prefix sensdepreg: <https://w3id.org/cnr-ismar/sensors-deployment-registry/> .
+@prefix sapthing:   <https://w3id.org/cnr-ismar/sap/thing/1.0.0/> .
+@prefix thingshape: <https://w3id.org/cnr-ismar/sap/thing/1.0.0/profile.ttl#> .
+@prefix sosa:       <http://www.w3.org/ns/sosa/> .
+@prefix schema:     <https://schema.org/> .
+@prefix adms:       <http://www.w3.org/ns/adms#> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+@prefix prof:       <http://www.w3.org/ns/dx/prof/> .
+@prefix sh:         <http://www.w3.org/ns/shacl#> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix geo:        <http://www.opengis.net/ont/geosparql#> .
+@prefix org:        <http://www.w3.org/ns/org#> .
+@prefix ldes:       <https://w3id.org/ldes#> .
+@prefix rsp:        <http://w3id.org/rsp/spin#> .
+@prefix dcat:       <http://www.w3.org/ns/dcat#> .
+@prefix vcard:      <http://www.w3.org/2006/vcard/ns#> .
+@prefix orcid:      <https://orcid.org/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix foaf:       <http://xmlns.com/foaf/0.1/> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+# Profile metadata
+sapthing:
+    a prof:Profile ;
+    dcterms:title "CNR ISMAR Semantic Application Profile for Physical Sensors"@en ;
+    dcterms:description "Common application profile for physical sensor instances represented as SOSA Deployments, with separate document-level administrative metadata."@en ;
+    dcterms:identifier "cnr-ismar-sap-thing-1.0.0" ;
+    dcat:version "1.0.0" ;
+    dcterms:issued "2026-11-14"^^xsd:date ;
+    dcterms:publisher [ a prov:Agent, prov:Organization, foaf:Organization ; foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ; owl:sameAs <https://ror.org/02hdf6119> ] ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator orcid:0009-0000-9657-919X ;
+    dcat:contactPoint [ a vcard:Individual ; vcard:fn "Federico Bellati" ; vcard:hasEmail <mailto:federico.bellati@cnr.it> ] ;
+    dcterms:conformsTo <https://www.w3.org/TR/shacl/> ;
+    dcterms:hasPart thingshape:DeploymentShape, thingshape:MetadataDocumentShape .
+
+# Common physical sensor validation rules
+thingshape:DeploymentShape
+    a sh:NodeShape ;
+    dcterms:isPartOf sapthing: ;
+    sh:name "Physical sensor"@en ;
+    sh:description "A physical sensor registry entry explicitly typed as sosa:Deployment, sosa:System and prov:Entity, with exactly one English title, exactly one English description, exactly one UUID v4 identifier, at most one hosting facility IRI, exactly one serial number, exactly one sensor model IRI from the models registry, at least one component sensor, exactly one owner, and optional persistent identifier, download parameters, and last calibration. Its metadata document has the entity IRI followed by .ttl. Additional types and properties are allowed."@en ;
+    sh:targetClass sosa:Deployment, prov:Entity ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/cnr-ismar/sensors-deployment-registry/[^/?#]+$" ;
+    sh:message "Use an entity IRI following https://w3id.org/cnr-ismar/sensors-deployment-registry/{ID}, with one non-empty local path segment."@en ;
+    sh:property [ sh:path rdf:type ; sh:name "Deployment type"@en ; sh:order 0 ; sh:hasValue sosa:Deployment ; sh:message "The registry entry must be explicitly typed as sosa:Deployment."@en ] ;
+    sh:property [ sh:path rdf:type ; sh:name "Provenance entity type"@en ; sh:order 1 ; sh:hasValue prov:Entity ; sh:message "The physical sensor must be explicitly typed as prov:Entity."@en ] ;
+    sh:property [ sh:path rdf:type ; sh:name "System type"@en ; sh:order 1.5 ; sh:hasValue sosa:System ; sh:message "The physical sensor must be explicitly typed as sosa:System."@en ] ;
+    sh:property [ sh:path dcterms:title ; sh:name "Title"@en ; sh:order 2 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:minLength 1 ; sh:pattern "\\S" ; sh:message "Provide exactly one non-empty English title using dcterms:title with @en."@en ] ;
+    # UUID v4 lexical format, version and variant follow RFC 9562; randomness and global uniqueness are not validated.
+    sh:property [ sh:path dcterms:identifier ; sh:name "UUID v4 identifier"@en ; sh:order 3 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$" ; sh:message "Provide exactly one UUID version 4 as an untagged string in the canonical hyphenated format."@en ] ;
+    sh:property [ sh:path dcterms:description ; sh:name "Description"@en ; sh:order 4 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:minLength 1 ; sh:pattern "\\S" ; sh:message "Provide exactly one non-empty English description using dcterms:description with @en."@en ] ;
+    sh:property [ sh:path sosa:isHostedBy ; sh:name "Hosting facility"@en ; sh:description "Optional IRI of the hosting asset from the CNR ISMAR facilities registry."@en ; sh:order 5 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class sosa:Asset ; sh:pattern "^https://w3id[.]org/cnr-ismar/facilities-registry/[^/?#]+$" ; sh:message "Provide at most one hosting facility IRI from the CNR ISMAR facilities registry, typed as sosa:Asset in the data graph."@en ] ;
+    sh:property [ sh:path schema:serialNumber ; sh:name "Serial number"@en ; sh:order 6 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ; sh:message "Provide exactly one non-blank serial number as an untagged string."@en ] ;
+    sh:property [ sh:path adms:identifier ; sh:name "Persistent identifier (PID)"@en ; sh:order 7 ; sh:maxCount 1 ; sh:class adms:Identifier ;
+        sh:node [ sh:property [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 35 ; sh:message "Provide exactly one persistent identifier string of at most 35 characters."@en ] ] ;
+        sh:message "Provide at most one ADMS Identifier with exactly one absolute URI notation."@en ] ;
+    sh:property [ sh:path schema:model ; sh:name "Sensor model"@en ; sh:order 8 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^https://w3id[.]org/cnr-ismar/sensors-models-registry/.+$" ; sh:message "Provide exactly one sensor model IRI from https://w3id.org/cnr-ismar/sensors-models-registry/."@en ] ;
+    sh:property [ sh:path sosa:hasSubSystem ; sh:name "Component sensors"@en ; sh:order 9 ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class sosa:Sensor ;
+        sh:node [
+            sh:property [ sh:path schema:model ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+            sh:property [ sh:path dcterms:spatial ; sh:name "Location"@en ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class geo:Feature ; sh:message "Provide at most one location IRI identifying a geo:Feature per component sensor."@en ]
+        ] ;
+        sh:message "Provide at least one component sensor, each with an IRI, exactly one model IRI, and valid location references when supplied."@en ] ;
+    sh:property [ sh:path schema:owner ; sh:name "Owner"@en ; sh:description "IRI of the organization that owns the instrument. Supply the organization type from the CNR ISMAR organizations registry in the validation data graph."@en ; sh:order 10 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class org:Organization ; sh:pattern "^https://w3id[.]org/cnr-ismar/organizations-registry/[^/?#]+$" ; sh:message "Provide exactly one owner IRI from the CNR ISMAR organizations registry, typed as org:Organization in the data graph."@en ] ;
+    sh:node thingshape:DownloadParametersShape ;
+    sh:property [ sh:path dcterms:relation ; sh:qualifiedValueShape thingshape:CalibrationEventKind ; sh:qualifiedMaxCount 1 ;
+        sh:node [ sh:or ( [ sh:not thingshape:CalibrationEventKind ] thingshape:LastCalibrationShape ) ] ;
+        sh:message "Provide at most one last calibration activity with a date for the instrument."@en ] ;
+    # The web form obtains the selected model's subsystem links from Fuseki and supplies them in the validation data graph.
+    sh:sparql [ a sh:SPARQLConstraint ; sh:message "Each component sensor must have its own IRI and reference a subsystem of the selected instrument model."@en ; sh:select """
+        PREFIX schema: <https://schema.org/>
+        PREFIX sosa: <http://www.w3.org/ns/sosa/>
+        SELECT $this ?path ?value WHERE {
+            $this schema:model ?instrumentModel ; sosa:hasSubSystem ?value .
+            ?value schema:model ?componentModel .
+            BIND(sosa:hasSubSystem AS ?path)
+            FILTER (sameTerm(?value, ?componentModel) || NOT EXISTS {
+                ?instrumentModel (sosa:hasSubSystem|^sosa:isSubSystemOf) ?componentModel .
+            })
+        }
+    """ ] ;
+    # Require the exact instance document in the same data graph, following the organization profile.
+    sh:sparql [ a sh:SPARQLConstraint ; sh:message "The sensor must have a metadata document at its IRI followed by .ttl in the same data graph."@en ; sh:select """
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        SELECT $this WHERE {
+            FILTER NOT EXISTS {
+                BIND(IRI(CONCAT(STR($this), ".ttl")) AS ?document)
+                ?document dcterms:license ?license .
+            }
+        }
+    """ ] .
+
+# Count candidate nodes before checking the three distinct, well-formed download parameters.
+thingshape:DownloadParametersShape
+    a sh:NodeShape ;
+    sh:or (
+        [ sh:property [ sh:path dcterms:relation ; sh:qualifiedValueShape thingshape:DownloadParameterCandidate ; sh:qualifiedMaxCount 0 ] ]
+        [
+            sh:property [ sh:path dcterms:relation ; sh:qualifiedValueShape thingshape:DownloadParameterCandidate ; sh:qualifiedMaxCount 3 ] ;
+            sh:property [ sh:path dcterms:relation ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [
+                sh:class ldes:EventStream ; sh:node thingshape:DownloadParameterNode ;
+                sh:property [ sh:path ldes:pollingInterval ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+                sh:property [ sh:path [ sh:alternativePath ( ldes:fullLogDuration rsp:logicalRange ) ] ; sh:maxCount 0 ]
+            ] ] ;
+            sh:property [ sh:path dcterms:relation ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [
+                sh:class ldes:RetentionPolicy ; sh:node thingshape:DownloadParameterNode ;
+                sh:property [ sh:path ldes:fullLogDuration ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:duration ] ;
+                sh:property [ sh:path [ sh:alternativePath ( ldes:pollingInterval rsp:logicalRange ) ] ; sh:maxCount 0 ]
+            ] ] ;
+            sh:property [ sh:path dcterms:relation ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [
+                sh:class rsp:LogicalWindow ; sh:node thingshape:DownloadParameterNode ;
+                sh:property [ sh:path rsp:logicalRange ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:duration ] ;
+                sh:property [ sh:path [ sh:alternativePath ( ldes:pollingInterval ldes:fullLogDuration ) ] ; sh:maxCount 0 ]
+            ] ]
+        ]
+    ) ;
+    sh:message "Provide all three download parameters together as distinct blank nodes, exactly one of each kind."@en .
+
+thingshape:DownloadParameterCandidate
+    a sh:NodeShape ;
+    sh:or (
+        [ sh:class ldes:EventStream ] [ sh:class ldes:RetentionPolicy ] [ sh:class rsp:LogicalWindow ]
+        [ sh:property [ sh:path [ sh:alternativePath ( ldes:pollingInterval ldes:fullLogDuration rsp:logicalRange ) ] ; sh:minCount 1 ] ]
+    ) .
+
+thingshape:DownloadParameterNode
+    a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode ;
+    sh:xone ( [ sh:class ldes:EventStream ] [ sh:class ldes:RetentionPolicy ] [ sh:class rsp:LogicalWindow ] ) .
+
+thingshape:CalibrationEventKind
+    a sh:NodeShape ;
+    sh:property [ sh:path dcterms:type ; sh:hasValue <http://vocab.nerc.ac.uk/collection/W03/current/W030003/> ] .
+
+thingshape:LastCalibrationShape
+    a sh:NodeShape ;
+    sh:name "Last calibration"@en ;
+    sh:nodeKind sh:BlankNode ;
+    sh:class prov:Activity ;
+    sh:property [ sh:path dcterms:date ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "Provide exactly one calendar date for the last calibration."@en ] .
+
+# Common instance-document metadata, preserving the organization profile constraints.
+thingshape:MetadataDocumentShape
+    a sh:NodeShape ;
+    dcterms:isPartOf sapthing: ;
+    sh:name "Metadata document"@en ;
+    sh:description "Administrative metadata about the Turtle document describing one physical sensor, including conformance to this application profile. Its IRI is the sensor registry IRI followed by .ttl. No additional explicit document class or document-to-sensor predicate is required."@en ;
+    sh:targetSubjectsOf dcterms:conformsTo, dcterms:license, dcterms:creator, dcat:contactPoint, dcterms:publisher, dcterms:rights, dcterms:accessRights, dcat:version, dcterms:created, dcterms:modified ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/cnr-ismar/sensors-deployment-registry/[^/?#]+[.]ttl$" ;
+    sh:not [ sh:class sosa:Deployment ] ;
+    sh:message "Administrative metadata must belong to the separate document IRI https://w3id.org/cnr-ismar/sensors-deployment-registry/{ID}.ttl."@en ;
+    sh:property [ sh:path dcterms:license ; sh:name "License"@en ; sh:order 1 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ; sh:message "The metadata document must have exactly the CC BY 4.0 license IRI."@en ] ;
+    sh:property [ sh:path dcterms:creator ; sh:name "Creator"@en ; sh:order 2 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue orcid:0009-0000-9657-919X ; sh:message "The metadata document must have exactly the required Federico Bellati ORCID creator IRI."@en ] ;
+    sh:property [ sh:path dcat:contactPoint ; sh:name "Contact point"@en ; sh:order 3 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node [ a sh:NodeShape ;
+        sh:property [ sh:path rdf:type ; sh:hasValue vcard:Individual ] ;
+        sh:property [ sh:path vcard:fn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:hasValue "Federico Bellati" ] ;
+        sh:property [ sh:path vcard:hasEmail ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <mailto:federico.bellati@cnr.it> ]
+    ] ; sh:message "The metadata document must have exactly one contact point with the required explicit type, name and email."@en ] ;
+    sh:property [ sh:path dcterms:publisher ; sh:name "Publisher"@en ; sh:order 4 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node [ a sh:NodeShape ;
+        sh:property [ sh:path rdf:type ; sh:hasValue prov:Agent ] ;
+        sh:property [ sh:path rdf:type ; sh:hasValue prov:Organization ] ;
+        sh:property [ sh:path rdf:type ; sh:hasValue foaf:Organization ] ;
+        sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:hasValue "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+        sh:property [ sh:path owl:sameAs ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://ror.org/02hdf6119> ]
+    ] ; sh:message "The metadata document must have exactly one CNR ISMAR publisher with the required explicit types, official name and ROR link."@en ] ;
+    # The trailing space in this fixed English rights literal is intentional and required.
+    sh:property [ sh:path dcterms:rights ; sh:name "Rights"@en ; sh:order 5 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:hasValue "The licence (dcterms:license) applies to this metadata record only; "@en ; sh:message "Use exactly the fixed English metadata-only license statement, including its trailing space."@en ] ;
+    sh:property [ sh:path dcterms:accessRights ; sh:name "Access rights"@en ; sh:order 6 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ; sh:message "The metadata document must have exactly the PUBLIC access-right IRI."@en ] ;
+    sh:property [ sh:path dcat:version ; sh:name "Document version"@en ; sh:description "The editable version of this metadata document, independent of the application profile version; its initial value is 1.0.0."@en ; sh:order 7 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path dcterms:created ; sh:name "Document creation date"@en ; sh:description "Creation date and time of the sensor instance document, not of the physical sensor or application profile."@en ; sh:order 8 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path dcterms:modified ; sh:name "Document modification date"@en ; sh:description "Last modification date and time of the sensor instance document, not of the physical sensor or application profile."@en ; sh:order 9 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path dcterms:conformsTo ; sh:name "Application profile conformance"@en ; sh:order 10 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue sapthing: ; sh:message "The metadata document must conform to https://w3id.org/cnr-ismar/sap/thing/1.0.0/."@en ] .
