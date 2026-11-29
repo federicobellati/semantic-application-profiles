@@ -284,9 +284,7 @@ sapsens:ModelTitle
     sh:order "15"^^xsd:decimal ;
     sh:minCount "1"^^xsd:integer ;
     sh:maxCount "1"^^xsd:integer ;
-    sh:datatype rdf:langString ;
-    sh:languageIn ( "und" ) ;
-    sh:maxLength "35"^^xsd:integer .
+    sh:datatype xsd:string .
 
 sapsens:ModelIdentifier
     a sh:PropertyShape ;
