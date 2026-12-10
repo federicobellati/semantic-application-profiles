@@ -28,7 +28,7 @@
 sapsens:profile.ttl
     a owl:Ontology ;
     dcterms:title "Sensor model application profile — SHACL"@en ;
-    dcterms:description "Bozza locale del profilo concordato. SHACL Core e SHACL-SPARQL; validare il grafo asserito prima delle inferenze. Nessun generatore HTML incluso."@it ;
+    dcterms:description "Sensor model application profile with instrument operating conditions and per-component metrology. Requires SHACL Core and SHACL-SPARQL; validate asserted data before imports or entailment."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:creator <https://orcid.org/0009-0000-9657-919X> ;
     dcterms:created "2026-11-16"^^xsd:date ;
@@ -113,7 +113,7 @@ sapsens:DocumentCreator
     sh:minCount "1"^^xsd:integer ;
     sh:maxCount "1"^^xsd:integer ;
     sh:nodeKind sh:IRI ;
-    sh:hasValue <https://orcid.org/0009-0000-9657-919X> .
+    sh:in ( <https://orcid.org/0009-0000-9657-919X> <https://orcid.org/0000-0002-7997-219X> ) .
 
 sapsens:DocumentPublisher
     a sh:PropertyShape ;
@@ -182,7 +182,7 @@ sapsens:SensorModelShape
     sh:targetClass schema:ProductModel ;
     sh:targetSubjectsOf sosa:hasSubSystem, schema:model ;
     sh:pattern "^https://w3id[.]org/cnr-ismar/sensors-models-registry/[A-Za-z][A-Za-z0-9_-]*$" ;
-    sh:property sapsens:ModelTypes, sapsens:ModelRequiredType1, sapsens:ModelRequiredType2, sapsens:ModelRequiredType3, sapsens:ModelManufacturer, sapsens:ModelModel, sapsens:ModelMPN, sapsens:ModelCategory, sapsens:ModelCategoryRecommended, sapsens:ModelLegacyType, sapsens:ModelTitle, sapsens:ModelIdentifier, sapsens:ModelAlternativeIdentifier, sapsens:ModelComment, sapsens:ModelCommentRecommended, sapsens:ModelURL, sapsens:ModelImage, sapsens:ModelReferences, sapsens:ModelMaterial, sapsens:ModelWidth, sapsens:ModelHeight, sapsens:ModelWeight, sapsens:ModelAdditionalValues, sapsens:ModelAdditionalDeviceTypeCount, sapsens:ModelAdditionalTemporaryStorageCount, sapsens:ModelAdditionalDataTypeCount, sapsens:ModelAdditionalOutputDataFormatCount, sapsens:ModelAdditionalLengthCount, sapsens:ModelAdditionalDiameterCount, sapsens:ModelAdditionalElectricalCurrentTypeCount, sapsens:ModelAdditionalInputPowerRangeCount, sapsens:ModelAdditionalOperatingTemperatureCount, sapsens:ModelAdditionalStandardsCount, sapsens:ModelAdditionalSafetyNormCount, sapsens:ModelAdditionalIPCodeCount, sapsens:ModelSubsystems ;
+    sh:property sapsens:ModelTypes, sapsens:ModelRequiredType1, sapsens:ModelRequiredType2, sapsens:ModelRequiredType3, sapsens:ModelManufacturer, sapsens:ModelModel, sapsens:ModelMPN, sapsens:ModelCategory, sapsens:ModelCategoryRecommended, sapsens:ModelLegacyType, sapsens:ModelTitle, sapsens:ModelIdentifier, sapsens:ModelAlternativeIdentifier, sapsens:ModelComment, sapsens:ModelCommentRecommended, sapsens:ModelURL, sapsens:ModelImage, sapsens:ModelReferences, sapsens:ModelWidth, sapsens:ModelHeight, sapsens:ModelWeight, sapsens:ModelAdditionalValues, sapsens:ModelAdditionalDeviceTypeCount, sapsens:ModelAdditionalTemporaryStorageCount, sapsens:ModelAdditionalDataTypeCount, sapsens:ModelAdditionalOutputDataFormatCount, sapsens:ModelAdditionalLengthCount, sapsens:ModelAdditionalDiameterCount, sapsens:ModelAdditionalElectricalCurrentTypeCount, sapsens:ModelAdditionalInputPowerRangeCount, sapsens:ModelAdditionalOperatingTemperatureCount, sapsens:ModelAdditionalStandardsCount, sapsens:ModelAdditionalSafetyNormCount, sapsens:ModelAdditionalIPCodeCount, sapsens:ModelSubsystems, sapsens:ModelAdditionalHousingMaterialCount, sapsens:ModelAdditionalTransmissionModeCount, sapsens:ModelAdditionalDataStorageTypeCount, sapsens:ModelAdditionalDataStorageCount, sapsens:ModelAdditionalBatteryChargingCurrentCount, sapsens:ModelAdditionalBatteryOutputCount, sapsens:ModelAdditionalOperatingHumidityCount ;
     sh:sparql [
         sh:message "Manca il documento amministrativo con IRI del modello più .ttl."@it ;
         sh:select """SELECT $this WHERE {
@@ -357,21 +357,21 @@ sapsens:ModelWidth
     sh:path schema:width ;
     sh:order "23"^^xsd:decimal ;
     sh:maxCount "1"^^xsd:integer ;
-    sh:node sapsens:PositiveQuantityShape .
+    sh:node sapsens:WidthQuantityShape .
 
 sapsens:ModelHeight
     a sh:PropertyShape ;
     sh:path schema:height ;
     sh:order "24"^^xsd:decimal ;
     sh:maxCount "1"^^xsd:integer ;
-    sh:node sapsens:PositiveQuantityShape .
+    sh:node sapsens:HeightQuantityShape .
 
 sapsens:ModelWeight
     a sh:PropertyShape ;
     sh:path schema:weight ;
     sh:order "25"^^xsd:decimal ;
     sh:maxCount "1"^^xsd:integer ;
-    sh:node sapsens:PositiveQuantityShape .
+    sh:node sapsens:WeightQuantityShape .
 
 sapsens:ModelAdditionalValues
     a sh:PropertyShape ;
@@ -379,7 +379,7 @@ sapsens:ModelAdditionalValues
     sh:order "26"^^xsd:decimal ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:description "Sono ammessi soltanto i blocchi elencati, al massimo uno per ciascun schema:name; nessun massimo 1 globale sul collegamento."@it ;
-    sh:or ( sapsens:DeviceTypeShape sapsens:TemporaryStorageShape sapsens:DataTypeShape sapsens:OutputDataFormatShape sapsens:LengthShape sapsens:DiameterShape sapsens:ElectricalCurrentTypeShape sapsens:InputPowerRangeShape sapsens:OperatingTemperatureShape sapsens:StandardsShape sapsens:SafetyNormShape sapsens:IPCodeShape ) .
+    sh:or ( sapsens:DeviceTypeShape sapsens:TemporaryStorageShape sapsens:DataTypeShape sapsens:OutputDataFormatShape sapsens:LengthShape sapsens:DiameterShape sapsens:ElectricalCurrentTypeShape sapsens:InputPowerRangeShape sapsens:OperatingTemperatureShape sapsens:StandardsShape sapsens:SafetyNormShape sapsens:IPCodeShape sapsens:HousingMaterialShape sapsens:TransmissionModeShape sapsens:DataStorageTypeShape sapsens:DataStorageShape sapsens:BatteryChargingCurrentShape sapsens:BatteryOutputShape sapsens:OperatingHumidityShape ) .
 
 sapsens:ModelAdditionalDeviceTypeCount
     a sh:PropertyShape ;
@@ -832,7 +832,7 @@ sapsens:LengthShape
     sh:name "length"@en ;
     sh:closed "true"^^xsd:boolean ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:LengthTypes, sapsens:LengthRequiredType1, sapsens:LengthName, sapsens:LengthValue, sapsens:LengthUnit .
+    sh:property sapsens:LengthTypes, sapsens:LengthRequiredType1, sapsens:LengthName, sapsens:LengthValue, sapsens:LengthUnit, sapsens:LengthPropertyID .
 
 sapsens:LengthTypes
     a sh:PropertyShape ;
@@ -930,7 +930,7 @@ sapsens:ElectricalCurrentTypeShape
     sh:name "electricalCurrentType"@en ;
     sh:closed "true"^^xsd:boolean ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:ElectricalCurrentTypeTypes, sapsens:ElectricalCurrentTypeRequiredType1, sapsens:ElectricalCurrentTypeName, sapsens:ElectricalCurrentTypeValue .
+    sh:property sapsens:ElectricalCurrentTypeTypes, sapsens:ElectricalCurrentTypeRequiredType1, sapsens:ElectricalCurrentTypeName, sapsens:ElectricalCurrentTypeValue, sapsens:ElectricalCurrentTypePropertyID .
 
 sapsens:ElectricalCurrentTypeTypes
     a sh:PropertyShape ;
@@ -968,20 +968,19 @@ sapsens:ElectricalCurrentTypeValue
 
 sapsens:InputPowerRangeShape
     a sh:NodeShape ;
-    sh:name "inputPowerRange"@en ;
-    sh:closed "true"^^xsd:boolean ;
+    sh:name "Input power"@en ;
+    sh:closed true ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:InputPowerRangeTypes, sapsens:InputPowerRangeRequiredType1, sapsens:InputPowerRangeName, sapsens:InputPowerRangePropertyID, sapsens:InputPowerRangeValue .
+    sh:property sapsens:InputPowerRangeTypes, sapsens:InputPowerRangeRequiredType0, sapsens:InputPowerRangeName, sapsens:InputPowerRangePropertyID, sapsens:InputPowerRangeValue, sapsens:InputPowerRangeUnit .
 
 sapsens:InputPowerRangeTypes
     a sh:PropertyShape ;
     sh:path rdf:type ;
-    sh:order "0"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:in ( schema:PropertyValue ) ;
-    sh:description "Tipo/i fisso/i e automatico/i; nessuna scelta nel modulo."@it .
+    sh:in ( schema:PropertyValue ) .
 
 sapsens:InputPowerRangeRequiredType1
     a sh:PropertyShape ;
@@ -992,37 +991,35 @@ sapsens:InputPowerRangeRequiredType1
 sapsens:InputPowerRangeName
     a sh:PropertyShape ;
     sh:path schema:name ;
-    sh:order "1"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
     sh:datatype xsd:string ;
     sh:hasValue "inputPowerRange" .
 
 sapsens:InputPowerRangePropertyID
     a sh:PropertyShape ;
     sh:path schema:propertyID ;
-    sh:order "2"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:hasValue <https://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> .
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> .
 
 sapsens:InputPowerRangeValue
     a sh:PropertyShape ;
     sh:path schema:value ;
-    sh:order "3"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
-    sh:datatype xsd:string ;
-    sh:description "Esempio di formato: 12-20 VDC."@it ;
-    sh:minLength "1"^^xsd:integer .
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape .
 
 sapsens:OperatingTemperatureShape
     a sh:NodeShape ;
     sh:name "operatingTemperature"@en ;
     sh:closed "true"^^xsd:boolean ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:OperatingTemperatureTypes, sapsens:OperatingTemperatureRequiredType1, sapsens:OperatingTemperatureName, sapsens:OperatingTemperatureMinimum, sapsens:OperatingTemperatureMaximum, sapsens:OperatingTemperatureUnit .
+    sh:property sapsens:OperatingTemperatureTypes, sapsens:OperatingTemperatureRequiredType1, sapsens:OperatingTemperatureName, sapsens:OperatingTemperatureMinimum, sapsens:OperatingTemperatureMaximum, sapsens:OperatingTemperatureUnit, sapsens:OperatingTemperaturePropertyID .
 
 sapsens:OperatingTemperatureTypes
     a sh:PropertyShape ;
@@ -1249,7 +1246,7 @@ sapsens:SensorComponentShape
     sh:targetClass sosa:Sensor ;
     sh:targetObjectsOf sosa:hasSubSystem ;
     sh:targetSubjectsOf sosa:isSubSystemOf ;
-    sh:property sapsens:ComponentTypes, sapsens:ComponentRequiredType1, sapsens:ComponentLabel, sapsens:ComponentComment, sapsens:ComponentIdentifier, sapsens:ComponentObserves, sapsens:ComponentParent, sapsens:ComponentUnit, sapsens:ComponentObservationType, sapsens:ComponentMetrologyValues, sapsens:ComponentMetrologyAccuracyCount, sapsens:ComponentMetrologyResolutionCount, sapsens:ComponentMetrologyMeasurementRangeCount ;
+    sh:property sapsens:ComponentTypes, sapsens:ComponentRequiredType1, sapsens:ComponentLabel, sapsens:ComponentComment, sapsens:ComponentIdentifier, sapsens:ComponentObserves, sapsens:ComponentParent, sapsens:ComponentUnit, sapsens:ComponentObservationType, sapsens:ComponentMetrologyValues, sapsens:ComponentMetrologyAccuracyCount, sapsens:ComponentMetrologyResolutionCount, sapsens:ComponentMetrologyMeasurementRangeCount, sapsens:ComponentMetrologyPrecisionCount, sapsens:ComponentMetrologySensitivityCount, sapsens:ComponentMetrologyMinimumReportingIntervalCount ;
     sh:sparql [
         sh:message "Il componente deve essere collegato dal padre tramite sosa:hasSubSystem."@it ;
         sh:select """SELECT $this WHERE {
@@ -1348,7 +1345,7 @@ sapsens:ComponentMetrologyValues
     sh:order "8"^^xsd:decimal ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:description "Sono ammessi soltanto i blocchi elencati, al massimo uno per ciascun schema:name; nessun massimo 1 globale sul collegamento."@it ;
-    sh:or ( sapsens:AccuracyShape sapsens:ResolutionShape sapsens:MeasurementRangeShape ) .
+    sh:or ( sapsens:AccuracyShape sapsens:ResolutionShape sapsens:MeasurementRangeShape sapsens:PrecisionShape sapsens:SensitivityShape sapsens:MinimumReportingIntervalShape ) .
 
 sapsens:ComponentMetrologyAccuracyCount
     a sh:PropertyShape ;
@@ -1433,7 +1430,7 @@ sapsens:AccuracyShape
     sh:name "accuracy"@en ;
     sh:closed "true"^^xsd:boolean ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:AccuracyTypes, sapsens:AccuracyRequiredType1, sapsens:AccuracyRequiredType2, sapsens:AccuracyLabel, sapsens:AccuracyName, sapsens:AccuracyValue, sapsens:AccuracyUnit .
+    sh:property sapsens:AccuracyTypes, sapsens:AccuracyRequiredType1, sapsens:AccuracyRequiredType2, sapsens:AccuracyLabel, sapsens:AccuracyName, sapsens:AccuracyValue, sapsens:AccuracyUnit, sapsens:AccuracyPropertyID .
 
 sapsens:AccuracyTypes
     a sh:PropertyShape ;
@@ -1495,26 +1492,26 @@ sapsens:AccuracyUnit
 
 sapsens:ResolutionShape
     a sh:NodeShape ;
-    sh:name "resolution"@en ;
-    sh:closed "true"^^xsd:boolean ;
+    sh:name "Resolution"@en ;
+    sh:closed true ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:ResolutionTypes, sapsens:ResolutionRequiredType1, sapsens:ResolutionRequiredType2, sapsens:ResolutionLabel, sapsens:ResolutionName, sapsens:ResolutionValue, sapsens:ResolutionUnit .
+    sh:or ( sapsens:SingleCharacteristicValueShape sapsens:CharacteristicRangeShape ) ;
+    sh:property sapsens:ResolutionTypes, sapsens:ResolutionRequiredType0, sapsens:ResolutionRequiredType1, sapsens:ResolutionLabel, sapsens:ResolutionName, sapsens:ResolutionPropertyID, sapsens:ResolutionValue, sapsens:ResolutionMinimum, sapsens:ResolutionMaximum, sapsens:ResolutionUnit .
 
 sapsens:ResolutionTypes
     a sh:PropertyShape ;
     sh:path rdf:type ;
-    sh:order "0"^^xsd:decimal ;
-    sh:minCount "2"^^xsd:integer ;
-    sh:maxCount "2"^^xsd:integer ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
     sh:nodeKind sh:IRI ;
-    sh:in ( sosa:Property schema:PropertyValue ) ;
-    sh:description "Tipo/i fisso/i e automatico/i; nessuna scelta nel modulo."@it .
+    sh:in ( sosa:Property schema:PropertyValue ) .
 
 sapsens:ResolutionRequiredType1
     a sh:PropertyShape ;
     sh:path rdf:type ;
-    sh:order "0"^^xsd:decimal ;
-    sh:hasValue sosa:Property .
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
 
 sapsens:ResolutionRequiredType2
     a sh:PropertyShape ;
@@ -1525,9 +1522,9 @@ sapsens:ResolutionRequiredType2
 sapsens:ResolutionLabel
     a sh:PropertyShape ;
     sh:path rdfs:label ;
-    sh:order "1"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
     sh:datatype rdf:langString ;
     sh:hasValue "Resolution"@en ;
     sh:languageIn ( "en" ) .
@@ -1535,36 +1532,33 @@ sapsens:ResolutionLabel
 sapsens:ResolutionName
     a sh:PropertyShape ;
     sh:path schema:name ;
-    sh:order "2"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
     sh:datatype xsd:string ;
     sh:hasValue "resolution" .
 
 sapsens:ResolutionValue
     a sh:PropertyShape ;
     sh:path schema:value ;
-    sh:order "3"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
-    sh:node sapsens:NumberShape ;
-    sh:minExclusive "0"^^xsd:integer .
+    sh:order 7 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:PositiveNumberOrTextShape .
 
 sapsens:ResolutionUnit
     a sh:PropertyShape ;
     sh:path schema:unitCode ;
-    sh:order "4"^^xsd:decimal ;
-    sh:minCount "1"^^xsd:integer ;
-    sh:maxCount "1"^^xsd:integer ;
-    sh:node sapsens:ScientificUnitShape ;
-    sh:description "Incollare l’IRI dell’unità da https://qudt.org/doc/DOC_VOCAB-UNITS.html oppure https://vocab.nerc.ac.uk/collection/P06/current/ . Solo controllo del prefisso, senza verifica del termine nel catalogo."@it .
+    sh:order 10 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:ScientificUnitShape .
 
 sapsens:MeasurementRangeShape
     a sh:NodeShape ;
     sh:name "measurement range"@en ;
     sh:closed "true"^^xsd:boolean ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:MeasurementRangeTypes, sapsens:MeasurementRangeRequiredType1, sapsens:MeasurementRangeRequiredType2, sapsens:MeasurementRangeLabel, sapsens:MeasurementRangeName, sapsens:MeasurementRangeMinimum, sapsens:MeasurementRangeMaximum, sapsens:MeasurementRangeUnit .
+    sh:property sapsens:MeasurementRangeTypes, sapsens:MeasurementRangeRequiredType1, sapsens:MeasurementRangeRequiredType2, sapsens:MeasurementRangeLabel, sapsens:MeasurementRangeName, sapsens:MeasurementRangeMinimum, sapsens:MeasurementRangeMaximum, sapsens:MeasurementRangeUnit, sapsens:MeasurementRangePropertyID .
 
 sapsens:MeasurementRangeTypes
     a sh:PropertyShape ;
@@ -1707,3 +1701,814 @@ sapsens:RecordGraphShape
   FILTER NOT EXISTS { ?model a <http://schema.org/ProductModel> }
 }"""
     ] .
+
+# Characteristics revision, 2026-12-03. No local domain classes are introduced.
+sapsens:HousingMaterialShape
+    a sh:NodeShape ;
+    sh:name "Housing material"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:HousingMaterialTypes, sapsens:HousingMaterialRequiredType0, sapsens:HousingMaterialName, sapsens:HousingMaterialPropertyID, sapsens:HousingMaterialValue .
+
+sapsens:HousingMaterialTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:HousingMaterialRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:HousingMaterialName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:hasValue "Housing material"@en .
+
+sapsens:HousingMaterialPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> .
+
+sapsens:HousingMaterialValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:minLength 1 .
+
+sapsens:TransmissionModeShape
+    a sh:NodeShape ;
+    sh:name "Transmission mode"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:TransmissionModeTypes, sapsens:TransmissionModeRequiredType0, sapsens:TransmissionModeName, sapsens:TransmissionModePropertyID, sapsens:TransmissionModeValue .
+
+sapsens:TransmissionModeTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:TransmissionModeRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:TransmissionModeName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "transmission_mode" .
+
+sapsens:TransmissionModePropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> .
+
+sapsens:TransmissionModeValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 .
+
+sapsens:DataStorageTypeShape
+    a sh:NodeShape ;
+    sh:name "Data storage type"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:DataStorageTypeTypes, sapsens:DataStorageTypeRequiredType0, sapsens:DataStorageTypeName, sapsens:DataStorageTypePropertyID, sapsens:DataStorageTypeValue .
+
+sapsens:DataStorageTypeTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:DataStorageTypeRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:DataStorageTypeName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "data_storage_type" .
+
+sapsens:DataStorageTypePropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0010/> .
+
+sapsens:DataStorageTypeValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 .
+
+sapsens:DataStorageShape
+    a sh:NodeShape ;
+    sh:name "Data storage"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:DataStorageTypes, sapsens:DataStorageRequiredType0, sapsens:DataStorageName, sapsens:DataStoragePropertyID, sapsens:DataStorageValue, sapsens:DataStorageUnit .
+
+sapsens:DataStorageTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:DataStorageRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:DataStorageName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "data_storage" .
+
+sapsens:DataStoragePropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> .
+
+sapsens:DataStorageValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 .
+
+sapsens:DataStorageUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://qudt.org/vocab/unit/MegaBYTE> .
+
+sapsens:BatteryChargingCurrentShape
+    a sh:NodeShape ;
+    sh:name "Battery charging current"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:or ( sapsens:SingleCharacteristicValueShape sapsens:CharacteristicRangeShape ) ;
+    sh:property sapsens:BatteryChargingCurrentTypes, sapsens:BatteryChargingCurrentRequiredType0, sapsens:BatteryChargingCurrentName, sapsens:BatteryChargingCurrentValue, sapsens:BatteryChargingCurrentMinimum, sapsens:BatteryChargingCurrentMaximum, sapsens:BatteryChargingCurrentUnit .
+
+sapsens:BatteryChargingCurrentTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:BatteryChargingCurrentRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:BatteryChargingCurrentName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "battery_charging_current" .
+
+sapsens:BatteryChargingCurrentValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberOrTextShape .
+
+sapsens:BatteryChargingCurrentMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:BatteryChargingCurrentMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape .
+
+sapsens:BatteryChargingCurrentUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 7 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://qudt.org/vocab/unit/MilliA> .
+
+sapsens:BatteryOutputShape
+    a sh:NodeShape ;
+    sh:name "Battery output"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:or ( sapsens:SingleCharacteristicValueShape sapsens:CharacteristicRangeShape ) ;
+    sh:property sapsens:BatteryOutputTypes, sapsens:BatteryOutputRequiredType0, sapsens:BatteryOutputName, sapsens:BatteryOutputValue, sapsens:BatteryOutputMinimum, sapsens:BatteryOutputMaximum, sapsens:BatteryOutputUnit .
+
+sapsens:BatteryOutputTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:BatteryOutputRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:BatteryOutputName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "battery_output" .
+
+sapsens:BatteryOutputValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberOrTextShape .
+
+sapsens:BatteryOutputMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:BatteryOutputMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape .
+
+sapsens:BatteryOutputUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 7 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://qudt.org/vocab/unit/V> .
+
+sapsens:OperatingHumidityShape
+    a sh:NodeShape ;
+    sh:name "Operating relative humidity"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:description "Generic operating relative humidity of the complete instrument; not its measurable humidity range."@en ;
+    sh:property sapsens:OperatingHumidityTypes, sapsens:OperatingHumidityRequiredType0, sapsens:OperatingHumidityName, sapsens:OperatingHumidityMinimum, sapsens:OperatingHumidityMaximum, sapsens:OperatingHumidityUnit .
+
+sapsens:OperatingHumidityTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:OperatingHumidityRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:OperatingHumidityName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "operatingHumidity" .
+
+sapsens:OperatingHumidityMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:lessThanOrEquals schema:maxValue ;
+    sh:minInclusive 0 ;
+    sh:maxInclusive 100 .
+
+sapsens:OperatingHumidityMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minInclusive 0 ;
+    sh:maxInclusive 100 .
+
+sapsens:OperatingHumidityUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://qudt.org/vocab/unit/PERCENT> .
+
+sapsens:PrecisionShape
+    a sh:NodeShape ;
+    sh:name "Precision"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:PrecisionTypes, sapsens:PrecisionRequiredType0, sapsens:PrecisionRequiredType1, sapsens:PrecisionLabel, sapsens:PrecisionName, sapsens:PrecisionPropertyID, sapsens:PrecisionValue, sapsens:PrecisionUnit .
+
+sapsens:PrecisionTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( sosa:Property schema:PropertyValue ) .
+
+sapsens:PrecisionRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:PrecisionRequiredType1
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:PrecisionLabel
+    a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:hasValue "Precision"@en ;
+    sh:languageIn ( "en" ) .
+
+sapsens:PrecisionName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "precision" .
+
+sapsens:PrecisionPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0005/> .
+
+sapsens:PrecisionValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 7 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape .
+
+sapsens:PrecisionUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 8 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:ScientificUnitShape .
+
+sapsens:SensitivityShape
+    a sh:NodeShape ;
+    sh:name "Sensitivity"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:SensitivityTypes, sapsens:SensitivityRequiredType0, sapsens:SensitivityRequiredType1, sapsens:SensitivityLabel, sapsens:SensitivityName, sapsens:SensitivityPropertyID, sapsens:SensitivityValue, sapsens:SensitivityUnit .
+
+sapsens:SensitivityTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( sosa:Property schema:PropertyValue ) .
+
+sapsens:SensitivityRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:SensitivityRequiredType1
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:SensitivityLabel
+    a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:hasValue "Sensitivity"@en ;
+    sh:languageIn ( "en" ) .
+
+sapsens:SensitivityName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "sensitivity" .
+
+sapsens:SensitivityPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> .
+
+sapsens:SensitivityValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 7 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape .
+
+sapsens:SensitivityUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 8 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:ScientificUnitShape .
+
+sapsens:MinimumReportingIntervalShape
+    a sh:NodeShape ;
+    sh:name "Minimum reporting interval"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:description "Minimum time between two data outputs of this sensing component, in seconds; not frequency or response time."@en ;
+    sh:property sapsens:MinimumReportingIntervalTypes, sapsens:MinimumReportingIntervalRequiredType0, sapsens:MinimumReportingIntervalRequiredType1, sapsens:MinimumReportingIntervalLabel, sapsens:MinimumReportingIntervalName, sapsens:MinimumReportingIntervalValue, sapsens:MinimumReportingIntervalUnit .
+
+sapsens:MinimumReportingIntervalTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( sosa:Property schema:PropertyValue ) .
+
+sapsens:MinimumReportingIntervalRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:MinimumReportingIntervalRequiredType1
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:MinimumReportingIntervalLabel
+    a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:hasValue "Minimum reporting interval"@en ;
+    sh:languageIn ( "en" ) .
+
+sapsens:MinimumReportingIntervalName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "minimum_reporting_interval" .
+
+sapsens:MinimumReportingIntervalValue
+    a sh:PropertyShape ;
+    sh:path schema:value ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 .
+
+sapsens:MinimumReportingIntervalUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 7 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://qudt.org/vocab/unit/SEC> .
+
+sapsens:LengthPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> .
+sapsens:ElectricalCurrentTypePropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> .
+sapsens:OperatingTemperaturePropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> .
+sapsens:AccuracyPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> .
+sapsens:MeasurementRangePropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> .
+sapsens:ResolutionRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:ResolutionPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> .
+
+sapsens:ResolutionMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 8 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:lessThanOrEquals schema:maxValue ;
+    sh:minExclusive 0 .
+
+sapsens:ResolutionMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 9 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 .
+
+sapsens:InputPowerRangeRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:InputPowerRangeUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://qudt.org/vocab/unit/W> .
+
+sapsens:WidthQuantityShape
+    a sh:NodeShape ;
+    sh:name "Positive dimension or weight"@en ;
+    sh:closed "true"^^xsd:boolean ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:QuantityTypes, sapsens:QuantityRequiredType1, sapsens:QuantityValue, sapsens:QuantityUnit, sapsens:WidthPropertyID .
+
+sapsens:WidthPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> .
+sapsens:HeightQuantityShape
+    a sh:NodeShape ;
+    sh:name "Positive dimension or weight"@en ;
+    sh:closed "true"^^xsd:boolean ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:QuantityTypes, sapsens:QuantityRequiredType1, sapsens:QuantityValue, sapsens:QuantityUnit, sapsens:HeightPropertyID .
+
+sapsens:HeightPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> .
+sapsens:WeightQuantityShape
+    a sh:NodeShape ;
+    sh:name "Positive dimension or weight"@en ;
+    sh:closed "true"^^xsd:boolean ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property sapsens:QuantityTypes, sapsens:QuantityRequiredType1, sapsens:QuantityValue, sapsens:QuantityUnit, sapsens:WeightPropertyID .
+
+sapsens:WeightPropertyID
+    a sh:PropertyShape ;
+    sh:path schema:propertyID ;
+    sh:order 2 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> .
+sapsens:ModelAdditionalHousingMaterialCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.20 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "Housing material"@en ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ModelAdditionalTransmissionModeCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.21 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "transmission_mode" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ModelAdditionalDataStorageTypeCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.22 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "data_storage_type" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ModelAdditionalDataStorageCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.23 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "data_storage" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ModelAdditionalBatteryChargingCurrentCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.24 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "battery_charging_current" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ModelAdditionalBatteryOutputCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.25 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "battery_output" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ModelAdditionalOperatingHumidityCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.26 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "operatingHumidity" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ComponentMetrologyPrecisionCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.20 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "precision" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ComponentMetrologySensitivityCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.21 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "sensitivity" ] ] ;
+    sh:qualifiedMaxCount 1 .
+sapsens:ComponentMetrologyMinimumReportingIntervalCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.22 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "minimum_reporting_interval" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:NumberOrTextShape a sh:NodeShape ;
+    sh:or ( [ sh:node sapsens:NumberShape ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) .
+sapsens:PositiveNumberOrTextShape a sh:NodeShape ;
+    sh:or ( [ sh:node sapsens:NumberShape ; sh:minExclusive 0 ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) .
+sapsens:SingleCharacteristicValueShape a sh:NodeShape ;
+    sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path schema:minValue ; sh:maxCount 0 ], [ sh:path schema:maxValue ; sh:maxCount 0 ] .
+sapsens:CharacteristicRangeShape a sh:NodeShape ;
+    sh:property [ sh:path schema:value ; sh:maxCount 0 ],
+        [ sh:path schema:minValue ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path schema:maxValue ; sh:minCount 1 ; sh:maxCount 1 ] .
