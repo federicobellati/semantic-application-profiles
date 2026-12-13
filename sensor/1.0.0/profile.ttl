@@ -182,7 +182,7 @@ sapsens:SensorModelShape
     sh:targetClass schema:ProductModel ;
     sh:targetSubjectsOf sosa:hasSubSystem, schema:model ;
     sh:pattern "^https://w3id[.]org/cnr-ismar/sensors-models-registry/[A-Za-z][A-Za-z0-9_-]*$" ;
-    sh:property sapsens:ModelTypes, sapsens:ModelRequiredType1, sapsens:ModelRequiredType2, sapsens:ModelRequiredType3, sapsens:ModelManufacturer, sapsens:ModelModel, sapsens:ModelMPN, sapsens:ModelCategory, sapsens:ModelCategoryRecommended, sapsens:ModelLegacyType, sapsens:ModelTitle, sapsens:ModelIdentifier, sapsens:ModelAlternativeIdentifier, sapsens:ModelComment, sapsens:ModelCommentRecommended, sapsens:ModelURL, sapsens:ModelImage, sapsens:ModelReferences, sapsens:ModelWidth, sapsens:ModelHeight, sapsens:ModelWeight, sapsens:ModelAdditionalValues, sapsens:ModelAdditionalDeviceTypeCount, sapsens:ModelAdditionalTemporaryStorageCount, sapsens:ModelAdditionalDataTypeCount, sapsens:ModelAdditionalOutputDataFormatCount, sapsens:ModelAdditionalLengthCount, sapsens:ModelAdditionalDiameterCount, sapsens:ModelAdditionalElectricalCurrentTypeCount, sapsens:ModelAdditionalInputPowerRangeCount, sapsens:ModelAdditionalOperatingTemperatureCount, sapsens:ModelAdditionalStandardsCount, sapsens:ModelAdditionalSafetyNormCount, sapsens:ModelAdditionalIPCodeCount, sapsens:ModelSubsystems, sapsens:ModelAdditionalHousingMaterialCount, sapsens:ModelAdditionalTransmissionModeCount, sapsens:ModelAdditionalDataStorageTypeCount, sapsens:ModelAdditionalDataStorageCount, sapsens:ModelAdditionalBatteryChargingCurrentCount, sapsens:ModelAdditionalBatteryOutputCount, sapsens:ModelAdditionalOperatingHumidityCount ;
+    sh:property sapsens:ModelTypes, sapsens:ModelRequiredType1, sapsens:ModelRequiredType2, sapsens:ModelRequiredType3, sapsens:ModelManufacturer, sapsens:ModelModel, sapsens:ModelMPN, sapsens:ModelCategory, sapsens:ModelCategoryRecommended, sapsens:ModelLegacyType, sapsens:ModelTitle, sapsens:ModelIdentifier, sapsens:ModelAlternativeIdentifier, sapsens:ModelComment, sapsens:ModelCommentRecommended, sapsens:ModelURL, sapsens:ModelImage, sapsens:ModelReferences, sapsens:ModelWidth, sapsens:ModelHeight, sapsens:ModelWeight, sapsens:ModelAdditionalValues, sapsens:ModelAdditionalDeviceTypeCount, sapsens:ModelAdditionalTemporaryStorageCount, sapsens:ModelAdditionalDataTypeCount, sapsens:ModelAdditionalOutputDataFormatCount, sapsens:ModelAdditionalLengthCount, sapsens:ModelAdditionalDiameterCount, sapsens:ModelAdditionalElectricalCurrentTypeCount, sapsens:ModelAdditionalInputPowerRangeCount, sapsens:ModelAdditionalOperatingTemperatureCount, sapsens:ModelAdditionalStandardsCount, sapsens:ModelAdditionalSafetyNormCount, sapsens:ModelAdditionalIPCodeCount, sapsens:ModelSubsystems, sapsens:ModelAdditionalHousingMaterialCount, sapsens:ModelAdditionalTransmissionModeCount, sapsens:ModelAdditionalDataStorageTypeCount, sapsens:ModelAdditionalDataStorageCount, sapsens:ModelAdditionalBatteryChargingCurrentCount, sapsens:ModelAdditionalBatteryOutputCount, sapsens:ModelAdditionalOperatingHumidityCount, sapsens:ModelAdditionalOperatingPressureCount ;
     sh:sparql [
         sh:message "Manca il documento amministrativo con IRI del modello più .ttl."@it ;
         sh:select """SELECT $this WHERE {
@@ -379,7 +379,7 @@ sapsens:ModelAdditionalValues
     sh:order "26"^^xsd:decimal ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:description "Sono ammessi soltanto i blocchi elencati, al massimo uno per ciascun schema:name; nessun massimo 1 globale sul collegamento."@it ;
-    sh:or ( sapsens:DeviceTypeShape sapsens:TemporaryStorageShape sapsens:DataTypeShape sapsens:OutputDataFormatShape sapsens:LengthShape sapsens:DiameterShape sapsens:ElectricalCurrentTypeShape sapsens:InputPowerRangeShape sapsens:OperatingTemperatureShape sapsens:StandardsShape sapsens:SafetyNormShape sapsens:IPCodeShape sapsens:HousingMaterialShape sapsens:TransmissionModeShape sapsens:DataStorageTypeShape sapsens:DataStorageShape sapsens:BatteryChargingCurrentShape sapsens:BatteryOutputShape sapsens:OperatingHumidityShape ) .
+    sh:or ( sapsens:DeviceTypeShape sapsens:TemporaryStorageShape sapsens:DataTypeShape sapsens:OutputDataFormatShape sapsens:LengthShape sapsens:DiameterShape sapsens:ElectricalCurrentTypeShape sapsens:InputPowerRangeShape sapsens:OperatingTemperatureShape sapsens:StandardsShape sapsens:SafetyNormShape sapsens:IPCodeShape sapsens:HousingMaterialShape sapsens:TransmissionModeShape sapsens:DataStorageTypeShape sapsens:DataStorageShape sapsens:BatteryChargingCurrentShape sapsens:BatteryOutputShape sapsens:OperatingHumidityShape sapsens:OperatingPressureShape ) .
 
 sapsens:ModelAdditionalDeviceTypeCount
     a sh:PropertyShape ;
@@ -968,10 +968,10 @@ sapsens:ElectricalCurrentTypeValue
 
 sapsens:InputPowerRangeShape
     a sh:NodeShape ;
-    sh:name "Input power"@en ;
+    sh:name "Input power range"@en ;
     sh:closed true ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property sapsens:InputPowerRangeTypes, sapsens:InputPowerRangeRequiredType0, sapsens:InputPowerRangeName, sapsens:InputPowerRangePropertyID, sapsens:InputPowerRangeValue, sapsens:InputPowerRangeUnit .
+    sh:property sapsens:InputPowerRangeTypes, sapsens:InputPowerRangeRequiredType0, sapsens:InputPowerRangeName, sapsens:InputPowerRangePropertyID, sapsens:InputPowerRangeMinimum, sapsens:InputPowerRangeMaximum, sapsens:InputPowerRangeUnit .
 
 sapsens:InputPowerRangeTypes
     a sh:PropertyShape ;
@@ -1006,10 +1006,19 @@ sapsens:InputPowerRangePropertyID
     sh:nodeKind sh:IRI ;
     sh:hasValue <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> .
 
-sapsens:InputPowerRangeValue
+sapsens:InputPowerRangeMinimum
     a sh:PropertyShape ;
-    sh:path schema:value ;
+    sh:path schema:minValue ;
     sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:InputPowerRangeMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 6 ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:node sapsens:NumberShape .
@@ -2389,7 +2398,7 @@ sapsens:InputPowerRangeRequiredType0
 sapsens:InputPowerRangeUnit
     a sh:PropertyShape ;
     sh:path schema:unitCode ;
-    sh:order 6 ;
+    sh:order 7 ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -2512,3 +2521,68 @@ sapsens:CharacteristicRangeShape a sh:NodeShape ;
     sh:property [ sh:path schema:value ; sh:maxCount 0 ],
         [ sh:path schema:minValue ; sh:minCount 1 ; sh:maxCount 1 ],
         [ sh:path schema:maxValue ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# Optional, single operating pressure range of the complete instrument.
+sapsens:OperatingPressureShape
+    a sh:NodeShape ;
+    sh:name "Operating pressure"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:description "Generic operating pressure of the complete instrument; not its measurable pressure range. Unit supplied as plain text or an HTTP(S) IRI."@en ;
+    sh:property sapsens:OperatingPressureTypes, sapsens:OperatingPressureRequiredType0, sapsens:OperatingPressureName, sapsens:OperatingPressureMinimum, sapsens:OperatingPressureMaximum, sapsens:OperatingPressureUnit .
+
+sapsens:OperatingPressureTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( schema:PropertyValue ) .
+
+sapsens:OperatingPressureRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:OperatingPressureName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 3 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "operatingPressure" .
+
+sapsens:OperatingPressureMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:OperatingPressureMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape .
+
+sapsens:OperatingPressureUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:TextOrHttpIRIShape .
+
+sapsens:ModelAdditionalOperatingPressureCount
+    a sh:PropertyShape ;
+    sh:path schema:additionalProperty ;
+    sh:order 26.27 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "operatingPressure" ] ] ;
+    sh:qualifiedMaxCount 1 .
