@@ -1,0 +1,150 @@
+# CNR ISMAR - Manufacturer Application Profile 1.0.0
+# Administrative metadata follows the Organization profile and registry.
+# Validate instance data separately from this shapes graph, without ontology imports.
+# Requires SHACL Core and SHACL-SPARQL; all used SHACL terms are also defined in SHACL 1.2.
+# Cardinalities, fixed metadata and IRI patterns are local profile rules.
+# Only shape identifiers are local; no new domain classes or data properties are defined.
+# FOAF 0.99: Organization is stable; name and phone are defined with testing status.
+# vCard terms are defined in the W3C vCard RDF Interest Group Note, not only in examples.
+# skos:exactMatch is a concept mapping, not an alternative spelling of owl:sameAs.
+# Official names and address strings preserve their spelling; explanatory literals use English.
+# Missing optional information is omitted; do not generate empty mailto: or tel: IRIs.
+
+@prefix manreg:   <https://w3id.org/cnr-ismar/manufacturers-registry/> .
+@prefix sapman:   <https://w3id.org/cnr-ismar/sap/manufacturer/1.0.0/> .
+@prefix manshape: <https://w3id.org/cnr-ismar/sap/manufacturer/1.0.0/profile.ttl#> .
+@prefix org:      <http://www.w3.org/ns/org#> .
+@prefix prof:     <http://www.w3.org/ns/dx/prof/> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix vcard:    <http://www.w3.org/2006/vcard/ns#> .
+@prefix orcid:    <https://orcid.org/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix foaf:     <http://xmlns.com/foaf/0.1/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# Profile metadata
+sapman:
+    a prof:Profile ;
+    dcterms:title "CNR ISMAR Semantic Application Profile for Manufacturers"@en ;
+    dcterms:description "Application profile for describing instrument manufacturers as organizations, with one mandatory name and website, optional contact details and a vCard address, and separate document-level administrative metadata."@en ;
+    dcterms:identifier "cnr-ismar-sap-manufacturer-1.0.0" ;
+    dcat:version "1.0.0" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:publisher [ a prov:Agent, prov:Organization, foaf:Organization ; foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ; owl:sameAs <https://ror.org/02hdf6119> ] ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator orcid:0009-0000-9657-919X ;
+    dcat:contactPoint [ a vcard:Individual ; vcard:fn "Federico Bellati" ; vcard:hasEmail <mailto:federico.bellati@cnr.it> ] ;
+    dcterms:conformsTo <https://www.w3.org/TR/shacl/> ;
+    dcterms:hasPart manshape:ManufacturerShape, manshape:AddressShape, manshape:MetadataDocumentShape .
+
+# Manufacturer entity: its IRI has no .ttl suffix.
+manshape:ManufacturerShape
+    a sh:NodeShape ;
+    dcterms:isPartOf sapman: ;
+    sh:name "Manufacturer"@en ;
+    sh:description "An instrument manufacturer explicitly typed as org:Organization and foaf:Organization. Exactly one name and HTTP(S) website are mandatory. Email, telephone and postal address are optional single values. External links are optional and repeatable. Additional types and properties are allowed. Administrative metadata belongs to the separate document whose IRI is the manufacturer IRI followed by .ttl."@en ;
+    sh:targetClass org:Organization ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/cnr-ismar/manufacturers-registry/[A-Za-z0-9][A-Za-z0-9_-]*$" ;
+    sh:message "The manufacturer IRI must be https://w3id.org/cnr-ismar/manufacturers-registry/{ID}; ID starts with a letter or number and contains only letters, numbers, hyphens or underscores."@en ;
+    sh:property [ sh:path rdf:type ; sh:hasValue org:Organization ; sh:name "Organization type"@en ; sh:order 0 ] ;
+    sh:property [ sh:path rdf:type ; sh:hasValue foaf:Organization ; sh:name "FOAF organization type"@en ; sh:order 0 ] ;
+    sh:property [ sh:path foaf:name ; sh:name "Manufacturer name"@en ; sh:description "Exactly one non-empty official manufacturer name. Untagged proper names and English language-tagged names are accepted; official spelling is preserved."@en ; sh:order 1 ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ; sh:languageIn ( "en" ) ] ) ; sh:minLength 1 ; sh:pattern "\\S" ; sh:message "Provide exactly one non-empty foaf:name, as a plain string or with @en."@en ] ;
+    sh:property [ sh:path foaf:homepage ; sh:name "Website"@en ; sh:description "Exactly one HTTP or HTTPS IRI for the manufacturer website. Reachability is not checked."@en ; sh:order 2 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^https?://[^/?#\\s<>\"{}|^`\\\\]+[^\\s<>\"{}|^`\\\\]*$" ; sh:message "Provide exactly one absolute HTTP or HTTPS website IRI."@en ] ;
+    sh:property [ sh:path vcard:hasEmail ; sh:name "Email"@en ; sh:description "Optional single mailto IRI for the manufacturer email. This is separate from the metadata document contact point. The check is syntactic, not a complete email-address validator."@en ; sh:order 3 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^mailto:[^\\s@<>]+@[^\\s@<>]+$" ; sh:message "When supplied, the manufacturer email must be one non-empty mailto IRI containing an address."@en ] ;
+    sh:property [ sh:path foaf:phone ; sh:name "Telephone"@en ; sh:description "Optional single tel IRI, retaining the source profile property. The check requires a telephone number, without imposing a country-specific format or full RFC 3966 validation."@en ; sh:order 4 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^tel:[^\\s<>]*[0-9][^\\s<>]*$" ; sh:message "When supplied, the telephone must be one tel IRI containing a number; an empty tel: or tel:NA is not accepted."@en ] ;
+    sh:property [ sh:path vcard:hasAddress ; sh:name "Postal address"@en ; sh:description "Optional single postal address described in the same graph with vcard:Address. Building, street and street number share vcard:street-address; the old addr:deliveryPoint and addr:location layers are not generated."@en ; sh:order 5 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node manshape:AddressShape ; sh:message "Provide at most one postal-address resource conforming to AddressShape."@en ] ;
+    sh:property [ sh:path owl:sameAs ; sh:name "Same organization"@en ; sh:description "Optional repeatable IRI identifying exactly the same organization, not a parent company, brand, related organization or merely a matching vocabulary concept. Semantic identity must be checked by the record author."@en ; sh:order 6 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path skos:exactMatch ; sh:name "Exact concept mapping"@en ; sh:description "Optional repeatable concept mapping retained from the source records. SKOS entails that both endpoints are concepts. Use only when this interpretation is intentional; this property is not interchangeable with owl:sameAs and neither link is generated from the other."@en ; sh:order 7 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The manufacturer must have its metadata document at its IRI followed by .ttl, conforming to this application profile, in the same data graph."@en ;
+        sh:select """
+            PREFIX dcterms: <http://purl.org/dc/terms/>
+            SELECT $this WHERE {
+                FILTER NOT EXISTS {
+                    BIND(IRI(CONCAT(STR($this), ".ttl")) AS ?document)
+                    ?document dcterms:conformsTo <https://w3id.org/cnr-ismar/sap/manufacturer/1.0.0/> .
+                }
+            }
+        """ ;
+    ] .
+
+# Optional vCard address. Every address component is optional and single.
+manshape:AddressShape
+    a sh:NodeShape ;
+    dcterms:isPartOf sapman: ;
+    sh:name "Postal address"@en ;
+    sh:description "Postal address using defined vCard RDF terms. Each component is optional and single; supplied components must be non-empty strings. Preserve official address spellings and use English country names. Country names are not ISO country codes, and no national postcode or telephone conventions are imposed."@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue vcard:Address ; sh:name "Address type"@en ; sh:order 0 ] ;
+    sh:property [ sh:path vcard:street-address ; sh:name "Street address"@en ; sh:description "Building, street name and street number in one address string."@en ; sh:order 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path vcard:locality ; sh:name "City or town"@en ; sh:order 2 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path vcard:region ; sh:name "Region or province"@en ; sh:order 3 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path vcard:postal-code ; sh:name "Postal code"@en ; sh:order 4 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path vcard:country-name ; sh:name "Country name"@en ; sh:order 5 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] .
+
+# Instance-document administrative metadata, following the Organization registry.
+# This is separate from the profile metadata above and from manufacturer contact details.
+manshape:MetadataDocumentShape
+    a sh:NodeShape ;
+    dcterms:isPartOf sapman: ;
+    sh:name "Metadata document"@en ;
+    sh:description "Administrative metadata about one manufacturer Turtle record. The document IRI is the manufacturer IRI followed by .ttl. As in the Organization registry, no extra document class or document-to-entity predicate is required. Common administrative fields retain the Organization profile rules; optional source and source-generation time preserve source-record provenance."@en ;
+    sh:targetSubjectsOf dcterms:conformsTo, dcterms:license, dcterms:creator, dcat:contactPoint, dcterms:publisher, dcterms:rights, dcterms:accessRights, dcat:version, dcterms:created, dcterms:modified, dcterms:source, prov:generatedAtTime ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/cnr-ismar/manufacturers-registry/[A-Za-z0-9][A-Za-z0-9_-]*[.]ttl$" ;
+    sh:not [ sh:class org:Organization ] ;
+    sh:message "Administrative metadata must belong to https://w3id.org/cnr-ismar/manufacturers-registry/{ID}.ttl, separately from the manufacturer."@en ;
+    sh:property [ sh:path dcterms:license ; sh:name "License"@en ; sh:order 1 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ] ;
+    sh:property [ sh:path dcterms:creator ; sh:name "Creator"@en ; sh:description "Metadata-record creator, selected from the authorized ORCIDs. This does not identify the manufacturer or assert authorship of the physical instruments."@en ; sh:order 2 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( orcid:0009-0000-9657-919X orcid:0000-0002-7997-219X ) ] ;
+    sh:property [
+        sh:path dcat:contactPoint ; sh:name "Metadata contact point"@en ; sh:order 3 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node [
+            a sh:NodeShape ;
+            sh:property [ sh:path rdf:type ; sh:hasValue vcard:Individual ] ;
+            sh:property [ sh:path vcard:fn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:hasValue "Federico Bellati" ] ;
+            sh:property [ sh:path vcard:hasEmail ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <mailto:federico.bellati@cnr.it> ] ;
+        ] ;
+    ] ;
+    sh:property [
+        sh:path dcterms:publisher ; sh:name "Publisher"@en ; sh:order 4 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node [
+            a sh:NodeShape ;
+            sh:property [ sh:path rdf:type ; sh:hasValue prov:Agent ] ;
+            sh:property [ sh:path rdf:type ; sh:hasValue prov:Organization ] ;
+            sh:property [ sh:path rdf:type ; sh:hasValue foaf:Organization ] ;
+            sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:hasValue "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+            sh:property [ sh:path owl:sameAs ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://ror.org/02hdf6119> ] ;
+        ] ;
+    ] ;
+    sh:property [ sh:path dcterms:rights ; sh:name "Rights"@en ; sh:description "Fixed metadata-only license statement. Its trailing space is retained for compatibility with the Organization registry."@en ; sh:order 5 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:hasValue "The licence (dcterms:license) applies to this metadata record only; "@en ] ;
+    sh:property [ sh:path dcterms:accessRights ; sh:name "Access rights"@en ; sh:order 6 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ] ;
+    sh:property [ sh:path dcat:version ; sh:name "Document version"@en ; sh:description "Version of this metadata document, independent of the application profile version."@en ; sh:order 7 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path dcterms:created ; sh:name "Document creation date"@en ; sh:description "Creation date and time of the manufacturer metadata record, not of the manufacturer organization."@en ; sh:order 8 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path dcterms:modified ; sh:name "Document modification date"@en ; sh:description "Last modification date and time of the manufacturer metadata record."@en ; sh:order 9 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path dcterms:conformsTo ; sh:name "Application profile conformance"@en ; sh:order 10 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue sapman: ] ;
+    sh:property [ sh:path rdfs:seeAlso ; sh:name "SHACL profile file"@en ; sh:description "Optional explicit link to the SHACL file, as used in Organization registry records."@en ; sh:order 11 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( sapman:profile.ttl ) ] ;
+    sh:property [ sh:path dcterms:source ; sh:name "Source"@en ; sh:description "Optional repeatable source-document IRI for the metadata record."@en ; sh:order 12 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:name "Source record generation time"@en ; sh:description "Optional original record-generation timestamp retained from source metadata. It describes the record, not the foundation of the manufacturer organization."@en ; sh:order 13 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The metadata document must describe a manufacturer with both required organization types at the corresponding IRI without .ttl in the same data graph."@en ;
+        sh:select """
+            PREFIX org: <http://www.w3.org/ns/org#>
+            PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+            SELECT $this WHERE {
+                FILTER NOT EXISTS {
+                    ?manufacturer a org:Organization, foaf:Organization .
+                    FILTER(STR($this) = CONCAT(STR(?manufacturer), ".ttl"))
+                }
+            }
+        """ ;
+    ] .
+
