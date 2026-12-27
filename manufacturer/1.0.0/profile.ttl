@@ -109,8 +109,8 @@ manshape:MetadataDocumentShape
         sh:node [
             a sh:NodeShape ;
             sh:property [ sh:path rdf:type ; sh:hasValue vcard:Individual ] ;
-            sh:property [ sh:path vcard:fn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:hasValue "Federico Bellati" ] ;
-            sh:property [ sh:path vcard:hasEmail ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <mailto:federico.bellati@cnr.it> ] ;
+            sh:property [ sh:path vcard:fn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+            sh:property [ sh:path vcard:hasEmail ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
         ] ;
     ] ;
     sh:property [
@@ -123,6 +123,21 @@ manshape:MetadataDocumentShape
             sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:hasValue "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
             sh:property [ sh:path owl:sameAs ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://ror.org/02hdf6119> ] ;
         ] ;
+    ] ;
+    sh:node [
+        sh:message "The metadata contact name and email must match the selected record creator."@en ;
+        sh:or (
+            [ sh:property [ sh:path dcterms:creator ; sh:hasValue orcid:0009-0000-9657-919X ] ;
+              sh:property [ sh:path dcat:contactPoint ; sh:node [
+                  sh:property [ sh:path vcard:fn ; sh:hasValue "Federico Bellati" ] ;
+                  sh:property [ sh:path vcard:hasEmail ; sh:hasValue <mailto:federico.bellati@cnr.it> ] ;
+              ] ] ]
+            [ sh:property [ sh:path dcterms:creator ; sh:hasValue orcid:0000-0002-7997-219X ] ;
+              sh:property [ sh:path dcat:contactPoint ; sh:node [
+                  sh:property [ sh:path vcard:fn ; sh:hasValue "Alessandro Oggioni" ] ;
+                  sh:property [ sh:path vcard:hasEmail ; sh:hasValue <mailto:alessandro.oggioni@cnr.it> ] ;
+              ] ] ]
+        ) ;
     ] ;
     sh:property [ sh:path dcterms:rights ; sh:name "Rights"@en ; sh:description "Fixed metadata-only license statement. Its trailing space is retained for compatibility with the Organization registry."@en ; sh:order 5 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:hasValue "The licence (dcterms:license) applies to this metadata record only; "@en ] ;
     sh:property [ sh:path dcterms:accessRights ; sh:name "Access rights"@en ; sh:order 6 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ] ;
