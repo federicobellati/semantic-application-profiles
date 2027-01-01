@@ -1,0 +1,136 @@
+# CNR ISMAR - Sampler Application Profile 1.0.0
+# Draft: minimal sampler description and separate document-level administrative metadata.
+# sosa:Sampler: SOSA/SSN 2023 Edition, Working Draft 4 December 2026 and editor's draft.
+# Cardinalities, identifiers and IRI patterns are local profile rules.
+# Requires SHACL Core and SHACL-SPARQL. Validate instance data separately from the shapes graph.
+
+@prefix sapsplr:   <https://w3id.org/cnr-ismar/sap/sampler/1.0.0/> .
+@prefix splrreg:   <https://w3id.org/cnr-ismar/samplers-registry/> .
+@prefix splrshape: <https://w3id.org/cnr-ismar/sap/sampler/1.0.0/profile.ttl#> .
+@prefix sosa:      <http://www.w3.org/ns/sosa/> .
+@prefix prof:      <http://www.w3.org/ns/dx/prof/> .
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms:   <http://purl.org/dc/terms/> .
+@prefix dcat:      <http://www.w3.org/ns/dcat#> .
+@prefix vcard:     <http://www.w3.org/2006/vcard/ns#> .
+@prefix orcid:     <https://orcid.org/> .
+@prefix prov:      <http://www.w3.org/ns/prov#> .
+@prefix foaf:      <http://xmlns.com/foaf/0.1/> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+
+# Profile metadata
+sapsplr:
+    a prof:Profile ;
+    dcterms:title "CNR ISMAR Semantic Application Profile for Samplers"@en ;
+    dcterms:description "Minimal application profile for describing samplers with separate document-level administrative metadata."@en ;
+    dcterms:identifier "cnr-ismar-sap-sampler-1.0.0" ;
+    dcat:version "1.0.0" ;
+    dcterms:publisher [ a prov:Agent, prov:Organization, foaf:Organization ; foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ; owl:sameAs <https://ror.org/02hdf6119> ] ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator orcid:0009-0000-9657-919X ;
+    dcat:contactPoint [ a vcard:Individual ; vcard:fn "Federico Bellati" ; vcard:hasEmail <mailto:federico.bellati@cnr.it> ] ;
+    dcterms:conformsTo <https://www.w3.org/TR/shacl/>, <https://www.w3.org/TR/vocab-ssn-2023/> ;
+    dcterms:hasPart splrshape:SamplerShape, splrshape:MetadataDocumentShape .
+
+# Sampler entity
+splrshape:SamplerShape
+    a sh:NodeShape ;
+    dcterms:isPartOf sapsplr: ;
+    sh:name "Sampler"@en ;
+    sh:description "A sampler identified by its registry IRI, with one English name, one compact short name, one UUID version 4, one English description and one image IRI. Administrative metadata belongs to the separate document whose IRI is the sampler IRI followed by .ttl."@en ;
+    sh:targetClass sosa:Sampler ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/cnr-ismar/samplers-registry/[A-Za-z0-9][A-Za-z0-9_-]*$" ;
+    sh:message "The sampler IRI must be https://w3id.org/cnr-ismar/samplers-registry/{ID}; ID starts with a letter or number and contains only letters, numbers, hyphens or underscores."@en ;
+    sh:property [ sh:path rdf:type ; sh:name "Resource type"@en ; sh:order 0 ; sh:hasValue sosa:Sampler ] ;
+    sh:property [ sh:path dcterms:title ; sh:name "Name"@en ; sh:description "Human-readable sampler name in English."@en ; sh:order 1 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path skos:notation ; sh:name "Short name"@en ; sh:description "Compact identifier for systems allowing at most 35 ASCII letters, numbers or underscores."@en ; sh:order 2 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:maxLength 35 ; sh:pattern "^[A-Za-z0-9_]{1,35}$" ] ;
+    sh:property [ sh:path dcterms:identifier ; sh:name "UUID v4"@en ; sh:description "Canonical UUID version 4 identifier of the sampler."@en ; sh:order 3 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$" ] ;
+    sh:property [ sh:path dcterms:description ; sh:name "Description"@en ; sh:description "Textual sampler description in English."@en ; sh:order 4 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path foaf:depiction ; sh:name "Image"@en ; sh:description "One HTTP or HTTPS IRI of an image depicting the sampler."@en ; sh:order 5 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^https?://[^/?#\\s<>\"']+[^\\s<>\"']*$" ; sh:flags "i" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The sampler must have a separate metadata document at its IRI followed by .ttl in the same data graph."@en ;
+        sh:select """
+            PREFIX dcterms: <http://purl.org/dc/terms/>
+            SELECT $this WHERE {
+                FILTER NOT EXISTS {
+                    BIND(IRI(CONCAT(STR($this), ".ttl")) AS ?document)
+                    ?document dcterms:license ?license .
+                }
+            }
+        """ ;
+    ] .
+
+# Common instance-document administrative metadata
+
+splrshape:MetadataDocumentShape
+    a sh:NodeShape ;
+    dcterms:isPartOf sapsplr: ;
+    sh:name "Metadata document"@en ;
+    sh:description "Administrative metadata about one sampler Turtle record. The document IRI is the sampler IRI followed by .ttl. No extra document class or document-to-entity predicate is required."@en ;
+    sh:targetSubjectsOf dcterms:conformsTo, dcterms:license, dcterms:creator, dcat:contactPoint, dcterms:publisher, dcterms:rights, dcterms:accessRights, dcat:version, dcterms:created, dcterms:modified ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/cnr-ismar/samplers-registry/[A-Za-z0-9][A-Za-z0-9_-]*[.]ttl$" ;
+    sh:not [ sh:class sosa:Sampler ] ;
+    sh:message "Administrative metadata must belong to https://w3id.org/cnr-ismar/samplers-registry/{ID}.ttl, separately from the sampler."@en ;
+    sh:property [ sh:path dcterms:license ; sh:name "License"@en ; sh:order 1 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ] ;
+    sh:property [ sh:path dcterms:creator ; sh:name "Creator"@en ; sh:description "Metadata-record creator, selected from the authorized ORCIDs. This identifies the creator of the metadata record, not the sampler."@en ; sh:order 2 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( orcid:0009-0000-9657-919X orcid:0000-0002-7997-219X ) ] ;
+    sh:property [
+        sh:path dcat:contactPoint ; sh:name "Metadata contact point"@en ; sh:order 3 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node [
+            a sh:NodeShape ;
+            sh:property [ sh:path rdf:type ; sh:hasValue vcard:Individual ] ;
+            sh:property [ sh:path vcard:fn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+            sh:property [ sh:path vcard:hasEmail ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+        ] ;
+    ] ;
+    sh:property [
+        sh:path dcterms:publisher ; sh:name "Publisher"@en ; sh:order 4 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node [
+            a sh:NodeShape ;
+            sh:property [ sh:path rdf:type ; sh:hasValue prov:Agent ] ;
+            sh:property [ sh:path rdf:type ; sh:hasValue prov:Organization ] ;
+            sh:property [ sh:path rdf:type ; sh:hasValue foaf:Organization ] ;
+            sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:hasValue "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+            sh:property [ sh:path owl:sameAs ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://ror.org/02hdf6119> ] ;
+        ] ;
+    ] ;
+    sh:node [
+        sh:message "The metadata contact name and email must match the selected record creator."@en ;
+        sh:or (
+            [ sh:property [ sh:path dcterms:creator ; sh:hasValue orcid:0009-0000-9657-919X ] ;
+              sh:property [ sh:path dcat:contactPoint ; sh:node [
+                  sh:property [ sh:path vcard:fn ; sh:hasValue "Federico Bellati" ] ;
+                  sh:property [ sh:path vcard:hasEmail ; sh:hasValue <mailto:federico.bellati@cnr.it> ] ;
+              ] ] ]
+            [ sh:property [ sh:path dcterms:creator ; sh:hasValue orcid:0000-0002-7997-219X ] ;
+              sh:property [ sh:path dcat:contactPoint ; sh:node [
+                  sh:property [ sh:path vcard:fn ; sh:hasValue "Alessandro Oggioni" ] ;
+                  sh:property [ sh:path vcard:hasEmail ; sh:hasValue <mailto:alessandro.oggioni@cnr.it> ] ;
+              ] ] ]
+        ) ;
+    ] ;
+    sh:property [ sh:path dcterms:rights ; sh:name "Rights"@en ; sh:description "Fixed metadata-only license statement. Its trailing space is retained for compatibility with the Organization registry."@en ; sh:order 5 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ; sh:hasValue "The licence (dcterms:license) applies to this metadata record only; "@en ] ;
+    sh:property [ sh:path dcterms:accessRights ; sh:name "Access rights"@en ; sh:order 6 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ] ;
+    sh:property [ sh:path dcat:version ; sh:name "Document version"@en ; sh:description "Version of this metadata document, independent of the application profile version."@en ; sh:order 7 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "\\S" ] ;
+    sh:property [ sh:path dcterms:created ; sh:name "Document creation date"@en ; sh:description "Creation date and time of the sampler metadata record, not of the sampler."@en ; sh:order 8 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path dcterms:modified ; sh:name "Document modification date"@en ; sh:description "Last modification date and time of the sampler metadata record."@en ; sh:order 9 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path dcterms:conformsTo ; sh:name "Application profile conformance"@en ; sh:order 10 ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue sapsplr: ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The metadata document must describe a sampler at the corresponding IRI without .ttl in the same data graph."@en ;
+        sh:select """
+            PREFIX sosa: <http://www.w3.org/ns/sosa/>
+            SELECT $this WHERE {
+                FILTER NOT EXISTS {
+                    ?sampler a sosa:Sampler .
+                    FILTER(STR($this) = CONCAT(STR(?sampler), ".ttl"))
+                }
+            }
+        """ ;
+    ] .
+
