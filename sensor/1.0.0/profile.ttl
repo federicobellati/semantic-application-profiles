@@ -1255,7 +1255,7 @@ sapsens:SensorComponentShape
     sh:targetClass sosa:Sensor ;
     sh:targetObjectsOf sosa:hasSubSystem ;
     sh:targetSubjectsOf sosa:isSubSystemOf ;
-    sh:property sapsens:ComponentTypes, sapsens:ComponentRequiredType1, sapsens:ComponentLabel, sapsens:ComponentComment, sapsens:ComponentIdentifier, sapsens:ComponentObserves, sapsens:ComponentParent, sapsens:ComponentUnit, sapsens:ComponentObservationType, sapsens:ComponentMetrologyValues, sapsens:ComponentMetrologyAccuracyCount, sapsens:ComponentMetrologyResolutionCount, sapsens:ComponentMetrologyMeasurementRangeCount, sapsens:ComponentMetrologyPrecisionCount, sapsens:ComponentMetrologySensitivityCount, sapsens:ComponentMetrologyMinimumReportingIntervalCount ;
+    sh:property sapsens:ComponentTypes, sapsens:ComponentRequiredType1, sapsens:ComponentLabel, sapsens:ComponentComment, sapsens:ComponentIdentifier, sapsens:ComponentObserves, sapsens:ComponentParent, sapsens:ComponentUnit, sapsens:ComponentObservationType, sapsens:ComponentMetrologyValues, sapsens:ComponentMetrologyAccuracyCount, sapsens:ComponentMetrologyResolutionCount, sapsens:ComponentMetrologyMeasurementRangeCount, sapsens:ComponentMetrologyPrecisionCount, sapsens:ComponentMetrologySensitivityCount, sapsens:ComponentMetrologyMinimumReportingIntervalCount, sapsens:ComponentMetrologySamplingIntervalCount, sapsens:ComponentMetrologySpatialResolutionXCount, sapsens:ComponentMetrologySpatialResolutionYCount, sapsens:ComponentMetrologySpatialResolutionZCount, sapsens:ComponentMetrologySpatialResolutionAzimuthCount, sapsens:ComponentMetrologySpatialResolutionElevationCount, sapsens:ComponentMetrologySpatialResolutionRadialCount, sapsens:ComponentMetrologySpatialSamplingIntervalXCount, sapsens:ComponentMetrologySpatialSamplingIntervalYCount, sapsens:ComponentMetrologySpatialSamplingIntervalZCount, sapsens:ComponentMetrologySpatialSamplingIntervalAzimuthCount, sapsens:ComponentMetrologySpatialSamplingIntervalElevationCount, sapsens:ComponentMetrologySpatialSamplingIntervalRadialCount, sapsens:ComponentMetrologySpatialCoverageXCount, sapsens:ComponentMetrologySpatialCoverageYCount, sapsens:ComponentMetrologySpatialCoverageZCount, sapsens:ComponentMetrologySpatialCoverageAzimuthCount, sapsens:ComponentMetrologySpatialCoverageElevationCount, sapsens:ComponentMetrologySpatialCoverageRadialCount ;
     sh:sparql [
         sh:message "Il componente deve essere collegato dal padre tramite sosa:hasSubSystem."@it ;
         sh:select """SELECT $this WHERE {
@@ -1354,7 +1354,7 @@ sapsens:ComponentMetrologyValues
     sh:order "8"^^xsd:decimal ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:description "Sono ammessi soltanto i blocchi elencati, al massimo uno per ciascun schema:name; nessun massimo 1 globale sul collegamento."@it ;
-    sh:or ( sapsens:AccuracyShape sapsens:ResolutionShape sapsens:MeasurementRangeShape sapsens:PrecisionShape sapsens:SensitivityShape sapsens:MinimumReportingIntervalShape ) .
+    sh:or ( sapsens:AccuracyShape sapsens:ResolutionShape sapsens:MeasurementRangeShape sapsens:PrecisionShape sapsens:SensitivityShape sapsens:MinimumReportingIntervalShape sapsens:SamplingIntervalShape sapsens:SpatialResolutionShape sapsens:SpatialSamplingIntervalShape sapsens:SpatialCoverageShape ) .
 
 sapsens:ComponentMetrologyAccuracyCount
     a sh:PropertyShape ;
@@ -2317,6 +2317,453 @@ sapsens:MinimumReportingIntervalUnit
     sh:nodeKind sh:IRI ;
     sh:hasValue <http://qudt.org/vocab/unit/SEC> .
 
+# Optional, single sampling interval range of a sensing component.
+# The interval is between acquisitions, not between data outputs.
+sapsens:SamplingIntervalShape
+    a sh:NodeShape ;
+    sh:name "Sampling interval"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:description "Minimum and maximum supported time between consecutive acquisitions of this sensing component, in seconds; not the reporting interval or integration time. Equal endpoints denote a fixed sampling interval."@en ;
+    sh:property sapsens:SamplingIntervalTypes, sapsens:SamplingIntervalRequiredType0, sapsens:SamplingIntervalRequiredType1, sapsens:SamplingIntervalLabel, sapsens:SamplingIntervalName, sapsens:SamplingIntervalMinimum, sapsens:SamplingIntervalMaximum, sapsens:SamplingIntervalUnit .
+
+sapsens:SamplingIntervalTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( sosa:Property schema:PropertyValue ) .
+
+sapsens:SamplingIntervalRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:SamplingIntervalRequiredType1
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:SamplingIntervalLabel
+    a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:order 4 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:hasValue "Sampling interval"@en ;
+    sh:languageIn ( "en" ) .
+
+sapsens:SamplingIntervalName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 5 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "sampling_interval" .
+
+sapsens:SamplingIntervalMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 6 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:SamplingIntervalMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 7 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double .
+
+sapsens:SamplingIntervalUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 8 ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:hasValue <http://qudt.org/vocab/unit/SEC> .
+
+# Optional spatial resolution components; one block per named coordinate.
+# These are intrinsic resolving capabilities, not spacing between samples
+# or the spatial extent of an observation.
+sapsens:SpatialResolutionShape
+    a sh:NodeShape ;
+    sh:name "Spatial resolution"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:description "Minimum and maximum supported spatial resolving capability along a named coordinate in the local sensor frame. X, Y, Z and radial distance use units of length; azimuth and elevation use units of plane angle. Equal endpoints denote a fixed resolution. Not the sampling interval or spatial coverage."@en ;
+    sh:or (
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_x" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial resolution (X)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_y" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial resolution (Y)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_z" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial resolution (Z)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_azimuth" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial resolution (azimuth)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionAngleUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_elevation" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial resolution (elevation)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionAngleUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_radial" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial resolution (radial distance)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+    ) ;
+    sh:property sapsens:SpatialResolutionTypes, sapsens:SpatialResolutionRequiredType0, sapsens:SpatialResolutionRequiredType1, sapsens:SpatialResolutionLabel, sapsens:SpatialResolutionName, sapsens:SpatialResolutionMinimum, sapsens:SpatialResolutionMaximum, sapsens:SpatialResolutionUnit .
+
+sapsens:SpatialResolutionTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( sosa:Property schema:PropertyValue ) .
+
+sapsens:SpatialResolutionRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:SpatialResolutionRequiredType1
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:SpatialResolutionLabel
+    a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:order 4 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:description "Fixed English label derived from the selected coordinate; see the alternatives of SpatialResolutionShape."@en .
+
+sapsens:SpatialResolutionName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 5 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:in ( "spatial_resolution_x" "spatial_resolution_y" "spatial_resolution_z" "spatial_resolution_azimuth" "spatial_resolution_elevation" "spatial_resolution_radial" ) ;
+    sh:description "Select the coordinate: local Cartesian X, Y or Z; azimuth, elevation or radial distance."@en .
+
+sapsens:SpatialResolutionMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 6 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:SpatialResolutionMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 7 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double .
+
+sapsens:SpatialResolutionUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 8 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:ScientificUnitShape ;
+    sh:description "Select a verified QUDT or NERC P06 length or plane-angle unit compatible with the selected coordinate."@en .
+
+# Optional spatial sampling intervals; one block per named coordinate.
+# Spacing between spatial samples, not their resolving capability.
+sapsens:SpatialSamplingIntervalShape
+    a sh:NodeShape ;
+    sh:name "Spatial sampling interval"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:description "Minimum and maximum supported spacing between consecutive spatial samples along a named coordinate in the local sensor frame. X, Y, Z and radial distance use units of length; azimuth and elevation use units of plane angle. Equal endpoints denote a fixed sampling interval. Not the spatial resolving capability, temporal sampling interval or spatial coverage."@en ;
+    sh:or (
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_x" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial sampling interval (X)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_y" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial sampling interval (Y)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_z" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial sampling interval (Z)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_azimuth" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial sampling interval (azimuth)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionAngleUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_elevation" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial sampling interval (elevation)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionAngleUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_radial" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial sampling interval (radial distance)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+    ) ;
+    sh:property sapsens:SpatialSamplingIntervalTypes, sapsens:SpatialSamplingIntervalRequiredType0, sapsens:SpatialSamplingIntervalRequiredType1, sapsens:SpatialSamplingIntervalLabel, sapsens:SpatialSamplingIntervalName, sapsens:SpatialSamplingIntervalMinimum, sapsens:SpatialSamplingIntervalMaximum, sapsens:SpatialSamplingIntervalUnit .
+
+sapsens:SpatialSamplingIntervalTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( sosa:Property schema:PropertyValue ) .
+
+sapsens:SpatialSamplingIntervalRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:SpatialSamplingIntervalRequiredType1
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:SpatialSamplingIntervalLabel
+    a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:order 4 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:description "Fixed English label derived from the selected coordinate; see the alternatives of SpatialSamplingIntervalShape."@en .
+
+sapsens:SpatialSamplingIntervalName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 5 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:in ( "spatial_sampling_interval_x" "spatial_sampling_interval_y" "spatial_sampling_interval_z" "spatial_sampling_interval_azimuth" "spatial_sampling_interval_elevation" "spatial_sampling_interval_radial" ) ;
+    sh:description "Select the coordinate: local Cartesian X, Y or Z; azimuth, elevation or radial distance."@en .
+
+sapsens:SpatialSamplingIntervalMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 6 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:SpatialSamplingIntervalMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 7 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double .
+
+sapsens:SpatialSamplingIntervalUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 8 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:ScientificUnitShape ;
+    sh:description "Select a verified QUDT or NERC P06 length or plane-angle unit compatible with the selected coordinate."@en .
+
+# Optional spatial coverage: linear extents, full angular apertures and radial observation distances.
+# One block per named component; not a deployment footprint.
+sapsens:SpatialCoverageShape
+    a sh:NodeShape ;
+    sh:name "Spatial coverage"@en ;
+    sh:closed true ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:description "Spatial extent observable by the sensing component, in its local frame. X, Y and Z are minimum and maximum supported linear extents (sizes, not signed coordinates); azimuth and elevation are minimum and maximum supported full field-of-view apertures (not pointing angles or beam width). Radial distance gives the nearest and farthest observable distance, with zero permitted for the nearest distance. Equal endpoints describe a fixed extent or aperture, or a single observation distance for the radial component. Not the actual deployment footprint, spatial resolution or sample spacing."@en ;
+    sh:or (
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_x" ],
+                [ sh:path schema:minValue ; sh:minExclusive 0 ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial coverage (X)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_y" ],
+                [ sh:path schema:minValue ; sh:minExclusive 0 ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial coverage (Y)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_z" ],
+                [ sh:path schema:minValue ; sh:minExclusive 0 ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial coverage (Z)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "field_of_view_azimuth" ],
+                [ sh:path schema:minValue ; sh:minExclusive 0 ],
+                [ sh:path rdfs:label ; sh:hasValue "Field of view (azimuth)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionAngleUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "field_of_view_elevation" ],
+                [ sh:path schema:minValue ; sh:minExclusive 0 ],
+                [ sh:path rdfs:label ; sh:hasValue "Field of view (elevation)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionAngleUnitShape ]
+        ]
+        [
+            sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_radial" ],
+                [ sh:path rdfs:label ; sh:hasValue "Spatial coverage (radial distance)"@en ],
+                [ sh:path schema:unitCode ; sh:node sapsens:SpatialResolutionLengthUnitShape ]
+        ]
+    ) ;
+    sh:property sapsens:SpatialCoverageTypes, sapsens:SpatialCoverageRequiredType0, sapsens:SpatialCoverageRequiredType1, sapsens:SpatialCoverageLabel, sapsens:SpatialCoverageName, sapsens:SpatialCoverageMinimum, sapsens:SpatialCoverageMaximum, sapsens:SpatialCoverageUnit .
+
+sapsens:SpatialCoverageTypes
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI ;
+    sh:in ( sosa:Property schema:PropertyValue ) .
+
+sapsens:SpatialCoverageRequiredType0
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue sosa:Property .
+
+sapsens:SpatialCoverageRequiredType1
+    a sh:PropertyShape ;
+    sh:path rdf:type ;
+    sh:order 0 ;
+    sh:hasValue schema:PropertyValue .
+
+sapsens:SpatialCoverageLabel
+    a sh:PropertyShape ;
+    sh:path rdfs:label ;
+    sh:order 4 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:description "Fixed English label derived from the selected coordinate; see the alternatives of SpatialCoverageShape."@en .
+
+sapsens:SpatialCoverageName
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:order 5 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:in ( "spatial_coverage_x" "spatial_coverage_y" "spatial_coverage_z" "field_of_view_azimuth" "field_of_view_elevation" "spatial_coverage_radial" ) ;
+    sh:description "Select the component: local linear extent (X, Y, Z), full angular field of view (azimuth, elevation), or nearest/farthest observation distance (radial)."@en .
+
+sapsens:SpatialCoverageMinimum
+    a sh:PropertyShape ;
+    sh:path schema:minValue ;
+    sh:order 6 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minInclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double ;
+    sh:lessThanOrEquals schema:maxValue .
+
+sapsens:SpatialCoverageMaximum
+    a sh:PropertyShape ;
+    sh:path schema:maxValue ;
+    sh:order 7 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:NumberShape ;
+    sh:minExclusive 0 ;
+    sh:maxExclusive "INF"^^xsd:double .
+
+sapsens:SpatialCoverageUnit
+    a sh:PropertyShape ;
+    sh:path schema:unitCode ;
+    sh:order 8 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node sapsens:ScientificUnitShape ;
+    sh:description "Select a verified QUDT or NERC P06 length or plane-angle unit compatible with the selected component."@en .
+
+# Offline, explicit lists of verified unit codes; no ontology downloads needed.
+# QUDT Length: https://qudt.org/vocab/quantitykind/Length
+# NERC P06: https://vocab.nerc.ac.uk/collection/P06/current/
+# Do not test only the namespace here: the unit's physical kind matters.
+sapsens:SpatialResolutionLengthUnitShape
+    a sh:NodeShape ;
+    sh:name "Verified length unit"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:or (
+        [ sh:pattern "^https?://qudt[.]org/vocab/unit/(M|KiloM|HectoM|DecaM|DeciM|CentiM|MilliM|MicroM|NanoM|PicoM|FemtoM|ANGSTROM|IN|FT|FT_US|YD|MI|MI_N|MI_US|MI_UK|FATH)$" ]
+        [ sh:pattern "^https?://vocab[.]nerc[.]ac[.]uk/collection/P06/(current|[0-9]+)/(ULAA|ULKM|ULDM|ULCM|UXMM|UMIC|UXNM|NTML)/$" ]
+    ) .
+
+sapsens:SpatialResolutionAngleUnitShape
+    a sh:NodeShape ;
+    sh:name "Verified plane-angle unit"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:or (
+        [ sh:pattern "^https?://qudt[.]org/vocab/unit/(DEG|RAD|MilliRAD|ARCMIN|ARCSEC|MIN_Angle)$" ]
+        [ sh:pattern "^https?://vocab[.]nerc[.]ac[.]uk/collection/P06/(current|[0-9]+)/(UAAA|URAD|UAMN)/$" ]
+    ) .
+
 sapsens:LengthPropertyID
     a sh:PropertyShape ;
     sh:path schema:propertyID ;
@@ -2508,6 +2955,139 @@ sapsens:ComponentMetrologyMinimumReportingIntervalCount
     sh:path sosa:hasProperty ;
     sh:order 8.22 ;
     sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "minimum_reporting_interval" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySamplingIntervalCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.23 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "sampling_interval" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialResolutionXCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.24 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_x" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialResolutionYCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.25 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_y" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialResolutionZCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.26 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_z" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialResolutionAzimuthCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.27 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_azimuth" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialResolutionElevationCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.28 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_elevation" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialResolutionRadialCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.29 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_resolution_radial" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialSamplingIntervalXCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.30 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_x" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialSamplingIntervalYCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.31 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_y" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialSamplingIntervalZCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.32 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_z" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialSamplingIntervalAzimuthCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.33 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_azimuth" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialSamplingIntervalElevationCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.34 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_elevation" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialSamplingIntervalRadialCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.35 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_sampling_interval_radial" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialCoverageXCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.36 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_x" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialCoverageYCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.37 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_y" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialCoverageZCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.38 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_z" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialCoverageAzimuthCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.39 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "field_of_view_azimuth" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialCoverageElevationCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.40 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "field_of_view_elevation" ] ] ;
+    sh:qualifiedMaxCount 1 .
+
+sapsens:ComponentMetrologySpatialCoverageRadialCount
+    a sh:PropertyShape ;
+    sh:path sosa:hasProperty ;
+    sh:order 8.41 ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:name ; sh:hasValue "spatial_coverage_radial" ] ] ;
     sh:qualifiedMaxCount 1 .
 
 sapsens:NumberOrTextShape a sh:NodeShape ;
